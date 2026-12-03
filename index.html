@@ -52,6 +52,18 @@ label small{font-weight:400;color:var(--mute)}
 input,select,textarea{font:16px "Noto Sans KR",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
 textarea{min-height:84px;resize:vertical}
+.addr{display:grid;gap:8px}.lab{font-size:14px;font-weight:700}
+.addrrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.find{font:700 15px "Noto Sans KR",sans-serif;padding:0 16px;border-radius:12px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+.det{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:12px}
+.ent{display:grid;gap:10px;background:#fbf6f2;border-radius:12px;padding:12px}
+.ent .eh{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--teal)}
+.ent .del{font:500 13px "Noto Sans KR",sans-serif;border:0;background:none;color:var(--mute);cursor:pointer;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{display:flex;align-items:center;gap:5px;font-weight:500;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer}
+.chips input{width:auto;margin:0;accent-color:var(--teal)}
+.chips label:has(input:checked){border-color:var(--teal);background:var(--tealbg);color:var(--teal);font-weight:700}
+.add{font:700 14px "Noto Sans KR",sans-serif;padding:10px;border-radius:12px;border:1px dashed var(--teal);background:transparent;color:var(--teal);cursor:pointer}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .q{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;background:#fff}
 .q p{margin:0;font-size:15px;line-height:1.55}
@@ -88,9 +100,9 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
 
 <nav class="tabs"><div class="wrap">
   <a class="sos" href="#car">🚨 사고 났어요</a>
-  <a href="#center">보험사 고객센터</a>
   <a href="#info">인적사항 보내기</a>
   <a href="#health">병력 고지</a>
+  <a href="#center">보험사 고객센터</a>
 </div></nav>
 
 <main class="wrap">
@@ -108,34 +120,27 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
   <div class="calls sos" id="carCalls"></div>
 </section>
 
-<section id="center">
-  <div class="sh"><h2>보험사 고객센터</h2><button class="share" data-share="center" data-title="보험사 고객센터 번호">링크 보내기</button></div>
-  <p class="lead">번호를 누르면 바로 전화가 걸려요. 보험금 청구·계약 변경 문의는 저한테 먼저 연락 주셔도 돼요.</p>
-  <div class="seg" role="group" aria-label="보험 종류">
-    <button type="button" data-kind="non" aria-pressed="true">손해보험</button>
-    <button type="button" data-kind="life" aria-pressed="false">생명보험</button>
-  </div>
-  <div class="calls" id="centerCalls"></div>
-</section>
 
 <section id="info">
   <div class="sh"><h2>인적사항 보내기</h2><button class="share" data-share="info" data-title="인적사항 보내기">링크 보내기</button></div>
-  <p class="lead">보험 설계에 필요한 기본 정보예요. 주민번호 뒷자리는 여기 적지 마시고, 필요할 때 따로 여쭤볼게요.</p>
+  <p class="lead">보험 설계·가입에 필요한 기본 정보예요. 정확하게 적어 주세요.</p>
   <form id="infoForm" class="box" novalidate>
     <label>이름<input name="이름" required autocomplete="name"></label>
-    <div class="row">
-      <label>생년월일<input name="생년월일" required inputmode="numeric" placeholder="예: 930217" maxlength="8"></label>
-      <label>성별<select name="성별" required><option value="">선택</option><option>남</option><option>여</option></select></label>
-    </div>
+    <label>주민등록번호<input name="주민등록번호" class="rrn" required inputmode="numeric" placeholder="000000-0000000" maxlength="14" pattern="\d{6}-\d{7}"></label>
     <label>휴대폰 번호<input name="연락처" required type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
-    <label>주소 <small>(시·구·동까지만 적으셔도 돼요)</small><input name="주소" autocomplete="street-address"></label>
+    <div class="addr">
+      <span class="lab">주소</span>
+      <div class="addrrow"><input name="우편번호" id="zip" placeholder="우편번호" readonly><button type="button" class="find" id="findAddr">주소 검색</button></div>
+      <input name="주소" id="addr1" required placeholder="주소 검색을 눌러 주세요" autocomplete="street-address">
+      <input name="상세주소" id="addr2" required placeholder="상세주소 (동·호수)" autocomplete="address-line2">
+    </div>
     <div class="row">
       <label>직업<input name="직업" placeholder="예: 사무직 직장인"></label>
       <label>운전 여부<select name="운전"><option value="">선택</option><option>자가용 운전</option><option>업무용 운전</option><option>운전 안 함</option></select></label>
     </div>
     <label>궁금한 보험 <small>(여러 개 적어도 돼요)</small><input name="관심보험" placeholder="예: 실비, 암보험, 태아보험"></label>
     <label>남기실 말씀<textarea name="메모" placeholder="같이 알아볼 가족, 연락 편한 시간 등"></textarea></label>
-    <label class="agree"><input type="checkbox" name="개인정보동의" value="동의" required><span><b>[필수] 개인정보 수집·이용 동의</b><br>보험 상담·설계를 위해 위 정보를 수집하며, 상담 종료 후 1년간 보관 뒤 파기합니다.</span></label>
+    <label class="agree"><input type="checkbox" name="개인정보동의" value="동의" required><span><b>[필수] 개인정보·고유식별정보(주민등록번호) 수집·이용 동의</b><br>보험 상담·설계·가입을 위해 위 정보를 수집하며, 상담 종료 후 1년간 보관 뒤 파기합니다.</span></label>
     <button class="submit" type="submit">박건희 설계사에게 보내기</button>
     <div class="done" hidden></div>
   </form>
@@ -159,6 +164,16 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
     <button class="submit" type="submit">박건희 설계사에게 보내기</button>
     <div class="done" hidden></div>
   </form>
+</section>
+
+<section id="center">
+  <div class="sh"><h2>보험사 고객센터</h2><button class="share" data-share="center" data-title="보험사 고객센터 번호">링크 보내기</button></div>
+  <p class="lead">번호를 누르면 바로 전화가 걸려요. 보험금 청구·계약 변경 문의는 저한테 먼저 연락 주셔도 돼요.</p>
+  <div class="seg" role="group" aria-label="보험 종류">
+    <button type="button" data-kind="non" aria-pressed="true">손해보험</button>
+    <button type="button" data-kind="life" aria-pressed="false">생명보험</button>
+  </div>
+  <div class="calls" id="centerCalls"></div>
 </section>
 
 </main>
@@ -220,14 +235,57 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
     ["q5","<b>최근 5년 이내</b> 암, 백혈병, 고혈압, 협심증, 심근경색, 심장판막증, 간경화, 뇌졸중(뇌출혈·뇌경색), 당뇨병, 에이즈(HIV)로 진단·치료·입원·수술·투약을 받은 적이 있나요?"],
     ["q6","현재 임신 중이신가요? (해당 없으면 '아니요')"]
   ];
+  const SHORT = ["3개월 내 진찰·진단·치료·투약","3개월 내 상시 복용 약","1년 내 추가검사(재검사)","5년 내 입원·수술·7일 치료·30일 투약","5년 내 10대 질병","현재 임신"];
+  const entry = n => `
+    <div class="ent">
+      <div class="eh"><span>질병 ${n}</span><button type="button" class="del">삭제</button></div>
+      <label>병명 (진단받은 이름)<input data-k="병명" placeholder="예: 위염, 고혈압, 허리디스크"></label>
+      <div class="row">
+        <label>언제<input data-k="시기" placeholder="예: 2025년 3월"></label>
+        <label>병원<input data-k="병원" placeholder="예: OO내과"></label>
+      </div>
+      <div><span class="lab">받은 치료 <small style="font-weight:400;color:var(--mute)">(해당하는 것 모두)</small></span>
+        <div class="chips" style="margin-top:6px">${["통원 치료","검사만","입원","수술","약 처방"].map(c => `<label><input type="checkbox" data-c="${c}"> ${c}</label>`).join("")}</div></div>
+      <label data-show="입원" hidden>입원 기간<input data-k="입원기간" placeholder="예: 5일 (2025.3.2~3.6)"></label>
+      <label data-show="수술" hidden>수술 이름<input data-k="수술" placeholder="예: 용종 제거술"></label>
+      <label data-show="약 처방" hidden>처방받은 약 · 어떤 병 때문에 · 얼마나<input data-k="약" placeholder="예: 혈압약, 고혈압으로 2년째 복용 중"></label>
+      <label>지금 상태<select data-k="현재상태"><option value="">선택</option><option>완치</option><option>치료 중</option><option>약만 복용 중</option><option>추적 관찰 중</option></select></label>
+    </div>`;
   $("#qs").innerHTML = Q.map(([id, t], i) => `
-    <div class="q"><p>${i + 1}. ${t}</p>
+    <div class="q" data-q="${id}"><p>${i + 1}. ${t}</p>
       <div class="yn"><label><input type="radio" name="${id}" value="아니요" required> 아니요</label><label><input type="radio" name="${id}" value="예"> 예</label></div>
-      <label hidden>내용 <small>(병명·시기·병원·치료 내용)</small><textarea name="${id}_내용" placeholder="예: 2025년 3월 OO병원 위내시경, 용종 제거"></textarea></label>
+      ${id === "q6" ? `<label class="det" hidden>임신 주수 · 출산 예정일<input data-k="임신" placeholder="예: 20주, 2027년 4월 예정"></label>` :
+        `<div class="det" hidden><div class="ents"></div><button type="button" class="add">+ 다른 병도 있어요</button></div>`}
     </div>`).join("");
-  document.querySelectorAll(".q").forEach(q => q.addEventListener("change", () => {
-    q.querySelector("label[hidden], label:has(textarea)").hidden = q.querySelector("input:checked")?.value !== "예";
+  const renum = q => q.querySelectorAll(".ent .eh span").forEach((s, i) => s.textContent = `질병 ${i + 1}`);
+  document.querySelectorAll(".q").forEach(q => {
+    const det = q.querySelector(".det"), ents = q.querySelector(".ents");
+    const addEnt = () => { ents.insertAdjacentHTML("beforeend", entry(ents.children.length + 1)); renum(q); };
+    q.addEventListener("change", e => {
+      if (e.target.type === "radio") {
+        const yes = q.querySelector("input[type=radio]:checked")?.value === "예";
+        det.hidden = !yes;
+        if (yes && ents && !ents.children.length) addEnt();
+      }
+      if (e.target.dataset.c) { const ent = e.target.closest(".ent"); ent.querySelectorAll("[data-show]").forEach(l => l.hidden = !ent.querySelector(`[data-c="${l.dataset.show}"]`).checked); }
+    });
+    q.addEventListener("click", e => {
+      if (e.target.classList.contains("add")) addEnt();
+      if (e.target.classList.contains("del")) { e.target.closest(".ent").remove(); if (!ents.children.length) addEnt(); renum(q); }
+    });
+  });
+
+  // 주민번호 자동 하이픈
+  document.querySelectorAll(".rrn").forEach(i => i.addEventListener("input", () => {
+    const d = i.value.replace(/\D/g, "").slice(0, 13); i.value = d.length > 6 ? d.slice(0, 6) + "-" + d.slice(6) : d;
   }));
+  // 주소 검색 (다음 우편번호)
+  $("#findAddr").onclick = () => {
+    const go = () => new daum.Postcode({ oncomplete: d => { $("#zip").value = d.zonecode; $("#addr1").value = (d.roadAddress || d.jibunAddress) + (d.buildingName ? ` (${d.buildingName})` : ""); $("#addr2").focus(); } }).open();
+    if (window.daum && daum.Postcode) return go();
+    const sc = document.createElement("script"); sc.src = "https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"; sc.onload = go;
+    sc.onerror = () => { toast("주소 검색이 안 되면 직접 적어 주세요"); $("#addr1").focus(); }; document.head.append(sc);
+  };
 
   // 공유
   const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800); };
@@ -239,14 +297,25 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
   });
 
   // 폼 제출
-  const toText = (kind, data) => [`[${kind}]`, ...Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join("\n");
+  const toText = (kind, data) => [`[${kind}]`, ...Object.entries(data).sort((a, b) => /동의$/.test(a[0]) - /동의$/.test(b[0])).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join("\n");
   const collect = form => {
     const data = {};
     for (const [k, v] of new FormData(form)) if (typeof v === "string" && v.trim()) data[k] = v.trim();
     if (form.id === "healthForm") Q.forEach(([id, t], i) => {
-      if (data[id]) { data[`${i + 1}. ${t.replace(/<[^>]+>/g, "")}`] = data[id] + (data[id + "_내용"] ? ` — ${data[id + "_내용"]}` : ""); }
-      delete data[id]; delete data[id + "_내용"];
+      const ans = data[id]; delete data[id]; if (!ans) return;
+      const q = form.querySelector(`[data-q="${id}"]`); let txt = ans;
+      if (ans === "예") {
+        if (id === "q6") { const v = q.querySelector("[data-k=임신]").value.trim(); if (v) txt += ` — ${v}`; }
+        else q.querySelectorAll(".ent").forEach((e, n) => {
+          const parts = [...e.querySelectorAll("[data-k]")].filter(x => !x.closest("[hidden]") && x.value.trim()).map(x => `${x.dataset.k}: ${x.value.trim()}`);
+          const cs = [...e.querySelectorAll("[data-c]:checked")].map(x => x.dataset.c);
+          if (cs.length) parts.splice(1, 0, `치료: ${cs.join("·")}`);
+          if (parts.length) txt += `\n   [질병 ${n + 1}] ` + parts.join(" / ");
+        });
+      }
+      data[`${i + 1}. ${SHORT[i]}`] = txt;
     });
+    if (data["주소"]) { data["주소"] = [data["우편번호"] && `(${data["우편번호"]})`, data["주소"], data["상세주소"]].filter(Boolean).join(" "); delete data["우편번호"]; delete data["상세주소"]; }
     return data;
   };
   const finish = (form, kind, text, sent) => {
@@ -267,6 +336,8 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
     form.addEventListener("submit", async e => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
+      const miss = [...form.querySelectorAll(".q")].find(q => q.querySelector("input[type=radio]:checked")?.value === "예" && q.querySelector(".ent") && ![...q.querySelectorAll('[data-k="병명"]')].some(x => x.value.trim()));
+      if (miss) { toast("'예'를 고른 질문에 병명을 적어 주세요"); miss.querySelector('[data-k="병명"]').focus(); return; }
       const data = collect(form), text = toText(kind, data);
       const btn = form.querySelector(".submit[type=submit]"); btn.disabled = true; btn.textContent = "보내는 중…";
       let sent = false;
