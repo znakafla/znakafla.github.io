@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>박건희 설계사 · 고객 안내</title>
+<meta name="description" content="사고접수·보험사 고객센터 번호와 인적사항·병력 고지 양식">
+<meta property="og:title" content="박건희 설계사 · 고객 안내">
+<meta property="og:description" content="사고접수 · 보험사 고객센터 · 인적사항 · 병력 고지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f2;--card:#fff;--ink:#1d1a18;--mute:#76685f;--line:#eadfd6;--teal:#0d7680;--tealbg:#e4f2f3;--red:#c0392b;--redbg:#fdecea}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header.top{background:#1d1a18;color:#fbe9e2;padding:34px 0 26px}
+header.top p{margin:0;font-size:14px;opacity:.7}
+header.top h1{margin:6px 0 0;font-size:clamp(24px,6vw,32px);font-weight:800;line-height:1.3}
+nav.tabs{position:sticky;top:0;z-index:5;background:rgba(251,246,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.tabs a{flex:none;text-decoration:none;font-size:14px;font-weight:700;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+nav.tabs a.sos{background:var(--red);border-color:var(--red);color:#fff}
+section{padding:28px 0 8px}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sh h2{margin:0;font-size:22px;font-weight:800;flex:1}
+.share{font:700 13px "Noto Sans KR",sans-serif;padding:8px 12px;border-radius:99px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer;white-space:nowrap}
+.lead{margin:0 0 14px;color:var(--mute);font-size:15px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.steps{margin:0;padding-left:20px}.steps li{margin:4px 0}
+.calls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(min-width:560px){.calls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.call{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:64px}
+.call b{display:block;font-size:15px}
+.call span{display:block;font-size:17px;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.call small{display:block;font-size:12px;color:var(--mute)}
+.calls.sos .call span{color:var(--red)}
+.calls.sos .call{border-color:#f1cdc8}
+.seg{display:flex;gap:6px;margin-bottom:4px}
+.seg button{flex:1;font:700 15px "Noto Sans KR",sans-serif;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:700}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{font:16px "Noto Sans KR",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;background:#fff}
+.q p{margin:0;font-size:15px;line-height:1.55}
+.q p b{color:var(--teal)}
+.yn{display:flex;gap:8px}
+.yn label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:1px solid var(--line);border-radius:10px;font-weight:700;cursor:pointer}
+.yn input{width:auto;margin:0;accent-color:var(--teal)}
+.yn label:has(input:checked){border-color:var(--teal);background:var(--tealbg);color:var(--teal)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;background:var(--tealbg);padding:12px 14px;border-radius:12px}
+.agree input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--teal)}
+details{font-size:13px;color:var(--mute)}
+details summary{cursor:pointer}
+.submit{font:800 17px "Noto Sans KR",sans-serif;padding:15px;border-radius:14px;border:0;background:var(--teal);color:#fff;cursor:pointer}
+.submit:disabled{opacity:.5}
+.done{background:var(--tealbg);border-radius:14px;padding:16px;font-size:15px}
+.done textarea{margin-top:10px;font-size:14px;min-height:140px}
+.done .submit{width:100%;margin-top:8px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1a18;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <p>인카금융서비스 · 박건희 설계사</p>
+  <h1>보험, 필요할 때<br>바로 찾으세요</h1>
+</div></header>
+
+<nav class="tabs"><div class="wrap">
+  <a class="sos" href="#car">🚨 사고 났어요</a>
+  <a href="#center">보험사 고객센터</a>
+  <a href="#info">인적사항 보내기</a>
+  <a href="#health">병력 고지</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="car">
+  <div class="sh"><h2>🚨 자동차 사고 났을 때</h2><button class="share" data-share="car" data-title="자동차 사고접수 번호">링크 보내기</button></div>
+  <div class="box">
+    <ol class="steps">
+      <li>비상등 켜고 안전한 곳으로 먼저 피하세요. 다친 사람이 있으면 <b>119</b>.</li>
+      <li>사고 현장·차량 파손 부위·상대 차 번호판을 사진으로 남기세요.</li>
+      <li>내 차 보험사에 아래 번호로 <b>사고접수</b> (24시간). 고장·견인도 같은 번호로 긴급출동.</li>
+      <li>상대방과 합의·과실 이야기는 하지 말고 보험사에 맡기세요. 그리고 저한테도 연락 주세요.</li>
+    </ol>
+  </div>
+  <div class="calls sos" id="carCalls"></div>
+</section>
+
+<section id="center">
+  <div class="sh"><h2>보험사 고객센터</h2><button class="share" data-share="center" data-title="보험사 고객센터 번호">링크 보내기</button></div>
+  <p class="lead">번호를 누르면 바로 전화가 걸려요. 보험금 청구·계약 변경 문의는 저한테 먼저 연락 주셔도 돼요.</p>
+  <div class="seg" role="group" aria-label="보험 종류">
+    <button type="button" data-kind="non" aria-pressed="true">손해보험</button>
+    <button type="button" data-kind="life" aria-pressed="false">생명보험</button>
+  </div>
+  <div class="calls" id="centerCalls"></div>
+</section>
+
+<section id="info">
+  <div class="sh"><h2>인적사항 보내기</h2><button class="share" data-share="info" data-title="인적사항 보내기">링크 보내기</button></div>
+  <p class="lead">보험 설계에 필요한 기본 정보예요. 주민번호 뒷자리는 여기 적지 마시고, 필요할 때 따로 여쭤볼게요.</p>
+  <form id="infoForm" class="box" novalidate>
+    <label>이름<input name="이름" required autocomplete="name"></label>
+    <div class="row">
+      <label>생년월일<input name="생년월일" required inputmode="numeric" placeholder="예: 930217" maxlength="8"></label>
+      <label>성별<select name="성별" required><option value="">선택</option><option>남</option><option>여</option></select></label>
+    </div>
+    <label>휴대폰 번호<input name="연락처" required type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+    <label>주소 <small>(시·구·동까지만 적으셔도 돼요)</small><input name="주소" autocomplete="street-address"></label>
+    <div class="row">
+      <label>직업<input name="직업" placeholder="예: 사무직 직장인"></label>
+      <label>운전 여부<select name="운전"><option value="">선택</option><option>자가용 운전</option><option>업무용 운전</option><option>운전 안 함</option></select></label>
+    </div>
+    <label>궁금한 보험 <small>(여러 개 적어도 돼요)</small><input name="관심보험" placeholder="예: 실비, 암보험, 태아보험"></label>
+    <label>남기실 말씀<textarea name="메모" placeholder="같이 알아볼 가족, 연락 편한 시간 등"></textarea></label>
+    <label class="agree"><input type="checkbox" name="개인정보동의" value="동의" required><span><b>[필수] 개인정보 수집·이용 동의</b><br>보험 상담·설계를 위해 위 정보를 수집하며, 상담 종료 후 1년간 보관 뒤 파기합니다.</span></label>
+    <button class="submit" type="submit">박건희 설계사에게 보내기</button>
+    <div class="done" hidden></div>
+  </form>
+</section>
+
+<section id="health">
+  <div class="sh"><h2>병력 고지 (알릴 의무)</h2><button class="share" data-share="health" data-title="병력 고지 작성">링크 보내기</button></div>
+  <p class="lead">보험 가입 전 꼭 알려야 하는 내용이에요. 사실과 다르게 적으면 나중에 보험금을 못 받거나 계약이 해지될 수 있으니, 기억나는 대로 솔직하게 적어 주세요. 애매하면 '예'로 적고 내용에 써 주시면 제가 확인해 드릴게요.</p>
+  <form id="healthForm" class="box" novalidate>
+    <div class="row">
+      <label>이름<input name="이름" required autocomplete="name"></label>
+      <label>생년월일<input name="생년월일" required inputmode="numeric" placeholder="예: 930217" maxlength="8"></label>
+    </div>
+    <div class="row">
+      <label>키 (cm)<input name="키" inputmode="decimal"></label>
+      <label>몸무게 (kg)<input name="몸무게" inputmode="decimal"></label>
+    </div>
+    <div id="qs" style="display:grid;gap:12px"></div>
+    <label class="agree"><input type="checkbox" name="민감정보동의" value="동의" required><span><b>[필수] 건강정보(민감정보) 수집·이용 동의</b><br>보험 가입 심사·설계를 위해 위 건강정보를 수집하며, 상담 종료 후 1년간 보관 뒤 파기합니다.</span></label>
+    <details><summary>왜 이런 걸 물어보나요?</summary><p>보험사는 가입 전 건강 상태를 기준으로 가입 여부와 보험료를 정해요. 미리 정확히 알면 가입 가능한 상품을 골라 드리고, 나중에 보험금 청구할 때 문제가 생기지 않아요.</p></details>
+    <button class="submit" type="submit">박건희 설계사에게 보내기</button>
+    <div class="done" hidden></div>
+  </form>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  인카금융서비스 · 박건희 설계사<br>
+  보험사 번호는 바뀔 수 있어요. 연결이 안 되면 저한테 연락 주세요.
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  /* 폼 접수 주소 (Zapier). 비어 있으면 '복사해서 카톡으로 보내기'로 동작 */
+  const HOOK = "";
+
+  const $ = s => document.querySelector(s);
+  const tel = n => "tel:" + n.replace(/[^0-9]/g, "");
+  const callCard = ([name, num, note]) => {
+    const a = document.createElement("a"); a.className = "call"; a.href = tel(num);
+    a.innerHTML = "<b></b><span></span>" + (note ? "<small></small>" : "");
+    a.querySelector("b").textContent = name; a.querySelector("span").textContent = num;
+    if (note) a.querySelector("small").textContent = note;
+    return a;
+  };
+
+  // 자동차 사고접수·긴급출동 (24시간)
+  const car = [
+    ["삼성화재","1588-5114"],["현대해상","1588-5656"],["DB손해보험","1588-0100"],
+    ["KB손해보험","1544-0114"],["메리츠화재","1566-7711"],["한화손해보험","1566-8000"],
+    ["롯데손해보험","1588-3344"],["흥국화재","1688-2002","대표번호 → 사고접수"],["캐롯손해보험","1566-0300","연결 후 긴급출동 선택"],
+    ["고속도로 긴급견인","1588-2504","한국도로공사 · 무료"]
+  ];
+  // 고객센터 대표번호
+  const non = [
+    ["삼성화재","1588-5114"],["현대해상","1588-5656"],["DB손해보험","1588-0100"],
+    ["KB손해보험","1544-0114"],["메리츠화재","1566-7711"],["한화손해보험","1566-8000"],
+    ["흥국화재","1688-2002"],["롯데손해보험","1588-3344"],["NH농협손해보험","1644-9000"],["라이나손해보험","1566-5800"]
+  ];
+  const life = [
+    ["삼성생명","1588-3114"],["한화생명","1588-6363"],["교보생명","1588-1001"],
+    ["신한라이프","1588-5580"],["흥국생명","1588-2286"],["NH농협생명","1544-4000"],
+    ["동양생명","1577-1004"],["미래에셋생명","1588-0220"],["ABL생명","1588-6500"],
+    ["메트라이프생명","1588-9600"],["AIA생명","1588-9898"],["라이나생명","1588-0058"],["하나생명","1577-1112"]
+  ];
+  $("#carCalls").append(...car.map(callCard));
+  const showKind = k => {
+    $("#centerCalls").replaceChildren(...(k === "life" ? life : non).map(callCard));
+    document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.kind === k));
+  };
+  document.querySelectorAll(".seg button").forEach(b => b.onclick = () => showKind(b.dataset.kind));
+  showKind("non");
+
+  // 알릴 의무 질문
+  const Q = [
+    ["q1","<b>최근 3개월 이내</b> 병원에서 진찰·검사를 받고 질병 확정진단, 질병 의심소견, 치료, 입원, 수술, 투약을 받은 적이 있나요?"],
+    ["q2","<b>최근 3개월 이내</b> 혈압약·신경안정제·수면제·진통제 등 약을 계속 드시고 있나요?"],
+    ["q3","<b>최근 1년 이내</b> 건강검진이나 진료 후 추가검사(재검사)를 받은 적이 있나요?"],
+    ["q4","<b>최근 5년 이내</b> 입원, 수술(제왕절개 포함), 7일 이상 계속 치료, 30일 이상 계속 투약한 적이 있나요?"],
+    ["q5","<b>최근 5년 이내</b> 암, 백혈병, 고혈압, 협심증, 심근경색, 심장판막증, 간경화, 뇌졸중(뇌출혈·뇌경색), 당뇨병, 에이즈(HIV)로 진단·치료·입원·수술·투약을 받은 적이 있나요?"],
+    ["q6","현재 임신 중이신가요? (해당 없으면 '아니요')"]
+  ];
+  $("#qs").innerHTML = Q.map(([id, t], i) => `
+    <div class="q"><p>${i + 1}. ${t}</p>
+      <div class="yn"><label><input type="radio" name="${id}" value="아니요" required> 아니요</label><label><input type="radio" name="${id}" value="예"> 예</label></div>
+      <label hidden>내용 <small>(병명·시기·병원·치료 내용)</small><textarea name="${id}_내용" placeholder="예: 2025년 3월 OO병원 위내시경, 용종 제거"></textarea></label>
+    </div>`).join("");
+  document.querySelectorAll(".q").forEach(q => q.addEventListener("change", () => {
+    q.querySelector("label[hidden], label:has(textarea)").hidden = q.querySelector("input:checked")?.value !== "예";
+  }));
+
+  // 공유
+  const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800); };
+  const base = location.origin + location.pathname;
+  document.querySelectorAll(".share").forEach(b => b.onclick = async () => {
+    const url = `${base}#${b.dataset.share}`, title = b.dataset.title;
+    if (navigator.share) { try { await navigator.share({ title, text: `${title} — 박건희 설계사`, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(url); toast("링크를 복사했어요"); } catch { prompt("이 링크를 복사하세요", url); }
+  });
+
+  // 폼 제출
+  const toText = (kind, data) => [`[${kind}]`, ...Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join("\n");
+  const collect = form => {
+    const data = {};
+    for (const [k, v] of new FormData(form)) if (typeof v === "string" && v.trim()) data[k] = v.trim();
+    if (form.id === "healthForm") Q.forEach(([id, t], i) => {
+      if (data[id]) { data[`${i + 1}. ${t.replace(/<[^>]+>/g, "")}`] = data[id] + (data[id + "_내용"] ? ` — ${data[id + "_내용"]}` : ""); }
+      delete data[id]; delete data[id + "_내용"];
+    });
+    return data;
+  };
+  const finish = (form, kind, text, sent) => {
+    const d = form.querySelector(".done"); d.hidden = false; d.replaceChildren();
+    if (sent) { d.append(Object.assign(document.createElement("b"), { textContent: "잘 받았어요! 확인하고 바로 연락드릴게요 🙏" })); }
+    else {
+      d.append(Object.assign(document.createElement("b"), { textContent: "아래 내용을 복사해서 카톡으로 보내 주세요" }));
+      const ta = document.createElement("textarea"); ta.readOnly = true; ta.value = text; d.append(ta);
+      const cp = Object.assign(document.createElement("button"), { type: "button", className: "submit", textContent: "내용 복사하기" });
+      cp.onclick = async () => { try { await navigator.clipboard.writeText(text); toast("복사했어요 · 카톡에 붙여넣기 하세요"); } catch { ta.select(); } };
+      d.append(cp);
+    }
+    form.querySelector(".submit[type=submit]").hidden = true;
+    d.scrollIntoView({ block: "center" });
+  };
+  const handle = (id, kind) => {
+    const form = $(id);
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const data = collect(form), text = toText(kind, data);
+      const btn = form.querySelector(".submit[type=submit]"); btn.disabled = true; btn.textContent = "보내는 중…";
+      let sent = false;
+      if (HOOK) {
+        try { await fetch(HOOK, { method: "POST", mode: "no-cors", body: new URLSearchParams({ 종류: kind, 내용: text, 이름: data["이름"] || "", 연락처: data["연락처"] || "" }) }); sent = true; } catch {}
+      }
+      btn.disabled = false; btn.textContent = "박건희 설계사에게 보내기";
+      finish(form, kind, text, sent);
+    });
+  };
+  handle("#infoForm", "인적사항");
+  handle("#healthForm", "병력 고지");
+}
+</script>
+</body>
+</html>
