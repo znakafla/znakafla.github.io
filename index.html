@@ -19,6 +19,10 @@ a{color:inherit}
 .wrap{max-width:720px;margin:0 auto;padding:0 18px}
 header.top{background:#1d1a18;color:#fbe9e2;padding:34px 0 26px}
 header.top p{margin:0;font-size:14px;opacity:.7}
+.me{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px;max-width:420px}
+.me a{text-decoration:none;text-align:center;font-weight:800;font-size:16px;padding:13px;border-radius:14px}
+.mecall{background:#7fd3da;color:#1d1a18}.mesms{border:1px solid rgba(251,233,226,.4);color:#fbe9e2}
+header.top .num{margin-top:10px;font-size:13px;opacity:.6}
 header.top h1{margin:6px 0 0;font-size:clamp(24px,6vw,32px);font-weight:800;line-height:1.3}
 nav.tabs{position:sticky;top:0;z-index:5;background:rgba(251,246,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
@@ -75,6 +79,11 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
 <header class="top"><div class="wrap">
   <p>인카금융서비스 · 박건희 설계사</p>
   <h1>보험, 필요할 때<br>바로 찾으세요</h1>
+  <div class="me">
+    <a class="mecall" href="tel:01066706875">📞 전화하기</a>
+    <a class="mesms" href="sms:01066706875">💬 문자 보내기</a>
+  </div>
+  <p class="num">박건희 설계사 · 010-6670-6875</p>
 </div></header>
 
 <nav class="tabs"><div class="wrap">
@@ -93,7 +102,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
       <li>비상등 켜고 안전한 곳으로 먼저 피하세요. 다친 사람이 있으면 <b>119</b>.</li>
       <li>사고 현장·차량 파손 부위·상대 차 번호판을 사진으로 남기세요.</li>
       <li>내 차 보험사에 아래 번호로 <b>사고접수</b> (24시간). 고장·견인도 같은 번호로 긴급출동.</li>
-      <li>상대방과 합의·과실 이야기는 하지 말고 보험사에 맡기세요. 그리고 저한테도 연락 주세요.</li>
+      <li>상대방과 합의·과실 이야기는 하지 말고 보험사에 맡기세요. 그리고 저한테도 연락 주세요 → <a href="tel:01066706875"><b>010-6670-6875</b></a></li>
     </ol>
   </div>
   <div class="calls sos" id="carCalls"></div>
@@ -156,7 +165,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;text-align:center}
 
 <footer><div class="wrap">
   인카금융서비스 · 박건희 설계사<br>
-  보험사 번호는 바뀔 수 있어요. 연결이 안 되면 저한테 연락 주세요.
+  보험사 번호는 바뀔 수 있어요. 연결이 안 되면 저한테 연락 주세요 · <a href="tel:01066706875">010-6670-6875</a>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
 
